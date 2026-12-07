@@ -1,0 +1,14 @@
+# Dataset config for training.
+# The `dataset/` folder is NOT part of the repository (see .gitignore).
+# Download the Roboflow export and place train/valid/test under `dataset/`,
+# or point these paths at your own copy of the dataset.
+
+train: dataset/train/images
+val: dataset/valid/images
+test: dataset/test/images
+
+nc: 3
+names: ['Cell-Phone', 'Glasses', 'Remote']
+
+# Dataset source (CC BY 4.0):
+# https://universe.roboflow.com/minas-workspace-7ul6p/smart-cart-hbyec/dataset/2

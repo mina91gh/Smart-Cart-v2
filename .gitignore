@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Ultralytics training output
+runs/
+
+# Model weights (train locally or download from Releases — see README)
+*.pt
+
+# Dataset (downloaded from Roboflow — see README)
+dataset/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

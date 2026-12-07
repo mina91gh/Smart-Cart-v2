@@ -1,0 +1,39 @@
+# Smart Cart configuration — edit values here instead of touching the code.
+# Relative paths are resolved relative to this file.
+
+camera:
+  # Webcam index (0, 1, ...) or an RTSP URL, e.g.:
+  #   source: rtsp://user:pass@192.168.1.100:554/stream
+  source: 0
+  width: 1280
+  height: 720
+  # Mirror the frame (useful when a webcam faces the operator)
+  flip: true
+
+model:
+  # Trained weights (train with train_model.py, or download best.pt from Releases)
+  weights: best.pt
+  tracker: bytetrack.yaml
+  conf: 0.85
+  iou: 0.5
+
+# Basket zone rectangle in pixels: (x1, y1, x2, y2).
+# Re-calibrate for your own camera layout.
+zone: [180, 150, 650, 700]
+
+# Classes the cart cares about; every other detection is ignored.
+allowed_items:
+  - Cell-Phone
+  - Glasses
+  - Remote
+
+cart:
+  min_inside_frames: 5        # frames inside the zone before an item is added
+  min_outside_frames: 12      # frames outside the zone before an item is removed
+  max_distance: 80            # px, re-ID match radius between frames
+  inside_overlap_ratio: 0.20  # fraction of the box that must be inside the zone
+
+prices_file: prices.json
+
+logging:
+  level: INFO   # DEBUG for troubleshooting
